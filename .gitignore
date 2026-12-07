@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+playwright-report/
+
+# Local tool state
+.ruv-swarm/
+.impeccable/hook.cache.json
