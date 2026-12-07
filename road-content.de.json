@@ -120,10 +120,10 @@
       "heading": "ChangeLens",
       "adds": "Produktverantwortung",
       "body": "Vergleicht zwei Versionen eines Kundenbriefings und zeigt, **was sich geändert hat**, mit der **Quellstelle zu jedem Befund**. Problem, Umsetzung und Ergebnis liegen **ganz bei mir**.",
-      "link": {
-        "href": "https://github.com/GerritHoskins/change-lens",
-        "text": "ChangeLens auf GitHub ↗"
-      },
+      "link": [
+        { "href": "https://github.com/GerritHoskins/change-lens", "text": "ChangeLens auf GitHub ↗" },
+        { "href": "https://changelens.pixeltronic.dev/", "text": "ChangeLens-Landingpage ↗" }
+      ],
       "shots": [
         {
           "src": "/changelens-compare.png",
