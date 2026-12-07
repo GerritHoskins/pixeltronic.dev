@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com https://stats.pixeltronic.dev; connect-src 'self' https://cloudflareinsights.com https://stats.pixeltronic.dev">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="https://pixeltronic.dev{{url}}">
+{{alternates}}
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/road.css">
+  <link rel="stylesheet" href="/road-products.css">
+  <script type="module" src="/road.js"></script>
+</head>
+<body style="--n: {{count}}">
+{{controls}}
+{{timeline}}
+  <main class="stops">
+{{stops}}
+  </main>
+  <!-- include: partials/analytics.html -->
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com https://stats.pixeltronic.dev; connect-src 'self' https://cloudflareinsights.com https://stats.pixeltronic.dev">
+  <title>My road to Product Engineer - pixeltronic.dev</title>
+  <meta name="description" content="Gerrit, frontend and cross-platform mobile developer, 13+ years: the stops on the way to Product Engineer, and what each one added.">
+  <link rel="canonical" href="https://pixeltronic.dev/">
+  <link rel="alternate" hreflang="en" href="https://pixeltronic.dev/">
+  <link rel="alternate" hreflang="de" href="https://pixeltronic.dev/de/">
+  <link rel="alternate" hreflang="x-default" href="https://pixeltronic.dev/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/road.css">
+  <link rel="stylesheet" href="/road-products.css">
+  <script type="module" src="/road.js"></script>
+</head>
+<body style="--n: 8">
+  <header class="controls">
+    <a class="button language" href="/de/" hreflang="de" aria-label="Switch language to German" data-language-link>DE / <span class="current">EN</span></a>
+    <a class="button products" href="#changelens" data-short="Products">My products</a>
+    <a class="button contact" href="#product-engineer" data-short="Contact">Get in touch</a>
+  </header>
+  <nav class="timeline" aria-label="Timeline">
+    <span class="track" aria-hidden="true"></span>
+    <span class="progress" aria-hidden="true"></span>
+    <span class="marker" aria-hidden="true"></span>
+    <a href="#start" aria-current="step">Start</a>
+    <a href="#foundations">2010</a>
+    <a href="#iso-gruppe">2017</a>
+    <a href="#apollo-optik">2019</a>
+    <a href="#bitburst">2021</a>
+    <a href="#meinestadt">2023</a>
+    <a href="#changelens">Now</a>
+    <a href="#product-engineer">Next</a>
+  </nav>
+  <main class="stops">
+    <span class="snap" id="start" style="--i: 0"></span>
+    <section class="panel hero" style="--i: 0; --bg: #ff4b1f" aria-labelledby="start-title">
+      <p class="numeral" aria-hidden="true">GO</p>
+      <div class="content">
+        <p class="meta">My road to Product Engineer</p>
+        <h1 id="start-title">My road to<br>Product<br>Engineer.</h1>
+        <p class="body">Moving toward the work that now <strong>limits a team</strong>: deciding what is <strong>worth building</strong> and <strong>proving that it works</strong>.</p>
+        <a class="next" href="#foundations">Start in 2010 ↓</a>
+      </div>
+    </section>
+    <span class="snap" id="foundations" style="--i: 1"></span>
+    <section class="panel" style="--i: 1; --bg: #ffd84a" aria-labelledby="foundations-title">
+      <p class="numeral" aria-hidden="true">2010</p>
+      <div class="content">
+        <p class="meta">2010–2017 · A degree and two agencies</p>
+        <h2 id="foundations-title">Foundations</h2>
+        <p class="sticker">+ Business, customers, ownership</p>
+        <p class="body">A degree between business and computer science, then two agencies, DROW and triebwerk. I learned to <strong>read the business</strong>, <strong>talk to the customer</strong> and <strong>own what I ship</strong>.</p>
+        <p class="proof"><b>Applied learnings on GitHub: </b><a href="https://github.com/GerritHoskins/pixeltronic-webview-browser" rel="noopener">Webview Browser plugin</a> - a plugin I published on npm in 2023 and still maintain, with a migration guide for those who use it.</p>
+        <a class="next" href="#iso-gruppe">Next stop ↓</a>
+      </div>
+    </section>
+    <span class="snap" id="iso-gruppe" style="--i: 2"></span>
+    <section class="panel" style="--i: 2; --bg: #8fe3b5" aria-labelledby="iso-gruppe-title">
+      <p class="numeral" aria-hidden="true">2017</p>
+      <div class="content">
+        <p class="meta">2017–2019 · Frontend Developer</p>
+        <h2 id="iso-gruppe-title">ISO-Gruppe</h2>
+        <p class="sticker">+ Quality at stake</p>
+        <p class="body">An <strong>airline booking system</strong> in Angular and TypeScript, built with a <strong>distributed team</strong>. It has to work for <strong>every user, every time</strong>.</p>
+        <p class="proof"><b>Applied learnings on GitHub: </b><a href="https://github.com/GerritHoskins/hushpush" rel="noopener">hushpush</a> - a pre-push privacy check that is fuzz-tested, measured against a labelled corpus, and fails closed.</p>
+        <a class="next" href="#apollo-optik">Next stop ↓</a>
+      </div>
+    </section>
+    <span class="snap" id="apollo-optik" style="--i: 3"></span>
+    <section class="panel" style="--i: 3; --bg: #c7c2ff" aria-labelledby="apollo-optik-title">
+      <p class="numeral" aria-hidden="true">2019</p>
+      <div class="content">
+        <p class="meta">2019–2020 · Frontend Developer</p>
+        <h2 id="apollo-optik-title">Apollo-Optik</h2>
+        <p class="sticker">+ Architecture and review</p>
+        <p class="body">Omnichannel commerce in React and TypeScript: <strong>architecture</strong>, and <strong>review</strong> of an external agency’s code. <strong>Judging code</strong> is most of the job once agents write the first draft.</p>
+        <p class="proof"><b>Applied learnings on GitHub: </b><a href="https://github.com/GerritHoskins/charge-portal" rel="noopener">Charge portal migration</a> - ten decision records, typed contracts, and checks every migrated route must pass.</p>
+        <a class="next" href="#bitburst">Next stop ↓</a>
+      </div>
+    </section>
+    <span class="snap" id="bitburst" style="--i: 4"></span>
+    <section class="panel" style="--i: 4; --bg: #ffb3d1" aria-labelledby="bitburst-title">
+      <p class="numeral" aria-hidden="true">2021</p>
+      <div class="content">
+        <p class="meta">2021–2023 · Frontend &amp; Mobile Developer</p>
+        <h2 id="bitburst-title">BitBurst</h2>
+        <p class="sticker">+ Shipping a consumer product</p>
+        <p class="body">Poll Pay and BitLabs: a <strong>Vue migration</strong>, <strong>native integrations and plugins</strong>, released through the stores. I learned what <strong>the last mile</strong> takes.</p>
+        <p class="proof"><b>Applied learnings on GitHub: </b><a href="https://github.com/GerritHoskins/capacitor-clarity-plugin" rel="noopener">Capacitor Clarity plugin</a> - plugin craft, in the open.</p>
+        <a class="next" href="#meinestadt">Next stop ↓</a>
+      </div>
+    </section>
+    <span class="snap" id="meinestadt" style="--i: 5"></span>
+    <section class="panel" style="--i: 5; --bg: #9fd0ff" aria-labelledby="meinestadt-title">
+      <p class="numeral" aria-hidden="true">2023</p>
+      <div class="content">
+        <p class="meta">2023–now · Frontend &amp; Mobile Developer</p>
+        <h2 id="meinestadt-title">meinestadt.de</h2>
+        <p class="sticker">+ End to end, with AI</p>
+        <p class="body">I worked on <strong>every layer</strong>: the design system, a Node/TypeScript <strong>backend</strong>, release pipelines. AI does the drafting, <strong>a human signs off</strong>.</p>
+        <p class="proof"><b>Applied learnings on GitHub: </b><a href="https://github.com/GerritHoskins/mobile-engineering-intelligence" rel="noopener">Mobile Engineering Intelligence</a> - a service that answers UNKNOWN rather than guess.</p>
+        <a class="next" href="#changelens">Next stop ↓</a>
+      </div>
+    </section>
+    <span class="snap" id="changelens" style="--i: 6"></span>
+    <section class="panel with-products" style="--i: 6; --bg: #f4f4f2" aria-labelledby="changelens-title">
+      <div class="slides" role="group" aria-label="My own products">
+        <div class="slide with-shots" id="product-changelens" style="--bg: #f4f4f2">
+          <span class="arrow" aria-hidden="true" data-go="product-screenshot-ai">&gt;&gt;&gt;</span>
+          <div class="content">
+            <div class="text">
+              <p class="meta">Now · My own product, in progress</p>
+              <h2 id="changelens-title">ChangeLens</h2>
+              <p class="sticker">+ Product ownership</p>
+              <p class="body">Compares two versions of a client brief and shows <strong>what changed</strong>, with the <strong>source passage behind every finding</strong>. The problem, the build and the result are <strong>all mine</strong>.</p>
+              <a class="more" href="https://github.com/GerritHoskins/change-lens" rel="noopener">ChangeLens on GitHub ↗</a>
+              <p class="pager">
+                <span>1 / 3</span>
+                <a href="#product-screenshot-ai" aria-label="Next product: ScreenshotAI">ScreenshotAI →</a>
+              </p>
+            </div>
+            <div class="shots">
+              <img src="/changelens-compare.png" alt="ChangeLens compare screen: newer version set to Brief v3, with Partial update selected" width="780" height="1688" decoding="async">
+              <img src="/changelens-report.png" alt="ChangeLens report titled What changed, with topic filters and a deadline finding" width="780" height="1688" decoding="async">
+              <img src="/changelens-finding.png" alt="ChangeLens budget finding showing the earlier and newer quoted passages" width="780" height="1688" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="slide with-shots" id="product-screenshot-ai" style="--bg: #d8f06a">
+          <span class="arrow" aria-hidden="true" data-go="product-house-signal" data-back="product-changelens" data-on="product-house-signal">&gt;&gt;&gt;</span>
+          <div class="content">
+            <div class="text">
+              <p class="meta">Now · My own product, early stage</p>
+              <h2 id="screenshot-ai-title">Screenshot<br>AI</h2>
+              <p class="sticker">+ Privacy before sending</p>
+              <p class="body">Capture a region of the screen and get <strong>an answer, the text and the code</strong> behind an error. Every capture is <strong>checked for secrets on your computer</strong> before anything is sent, and <strong>you approve</strong> what leaves it.</p>
+              <a class="more" href="https://github.com/GerritHoskins/screenshot-ai" rel="noopener">ScreenshotAI on GitHub ↗</a>
+              <p class="pager">
+                <a href="#product-changelens" aria-label="Previous product: ChangeLens">← ChangeLens</a>
+                <span>2 / 3</span>
+                <a href="#product-house-signal" aria-label="Next product: HouseSignal">HouseSignal →</a>
+              </p>
+            </div>
+            <div class="shots wide">
+              <img src="/screenshotai-answer.png" alt="ScreenshotAI answer explaining a TypeError, with the suggested fix as a code block" width="1100" height="760" decoding="async">
+              <img src="/screenshotai-review.png" alt="ScreenshotAI review before sending: an API key in the captured code is covered in black" width="900" height="510" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="slide with-shots" id="product-house-signal" style="--bg: #ffc7a1">
+          <span class="arrow" aria-hidden="true" data-go="product-screenshot-ai">&lt;&lt;&lt;</span>
+          <div class="content">
+            <div class="text">
+              <p class="meta">Now · My own product, not yet published</p>
+              <h2 id="house-signal-title">House<br>Signal</h2>
+              <p class="sticker">+ Mobile, offline first</p>
+              <p class="body">A private household board for two adults on iPhone and Android. A report says <strong>who recorded what, and when</strong>; it never claims to prove a physical condition, and it <strong>keeps working offline</strong>.</p>
+              <p class="pager">
+                <a href="#product-screenshot-ai" aria-label="Previous product: ScreenshotAI">← ScreenshotAI</a>
+                <span>3 / 3</span>
+              </p>
+            </div>
+            <div class="shots">
+              <img src="/housesignal-home.png" alt="HouseSignal home screen with cards for balcony plants, laundry and recycling, each showing the last report" width="1080" height="2400" decoding="async">
+              <img src="/housesignal-history.png" alt="HouseSignal card history: a report saved on this phone and not shared yet, above the shared history" width="1080" height="2400" decoding="async">
+              <img src="/housesignal-laundry.png" alt="HouseSignal laundry card: a sequence of reports, with a dismissal saved on this phone" width="1080" height="2400" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <span class="snap" id="product-engineer" style="--i: 7"></span>
+    <section class="panel goal" style="--i: 7; --bg: #111111" aria-labelledby="product-engineer-title">
+      <p class="numeral" aria-hidden="true">NEXT</p>
+      <div class="content">
+        <p class="meta">Next</p>
+        <h2 id="product-engineer-title">Product Engineer</h2>
+        <p class="body">End-to-end ownership, a say in architecture, and impact I can trace back to what I built.</p>
+        <h3>Get in touch</h3>
+        <ul class="contacts">
+          <li><span>Email</span><a href="mailto:contact@pixeltronic.dev">contact@pixeltronic.dev</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/gerrit-hoskins/" rel="noopener">linkedin.com/in/gerrit-hoskins ↗</a></li>
+          <li><span>GitHub</span><a href="https://github.com/GerritHoskins" rel="noopener">github.com/GerritHoskins ↗</a></li>
+        </ul>
+        <p class="legal"><a href="/privacy.html">Privacy</a></p>
+      </div>
+    </section>
+  </main>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "58c27efade08486bbb3d61748aef43eb"}'></script>
+  <script defer src="https://stats.pixeltronic.dev/script.js" data-website-id="5625c397-6cb1-4569-9704-c7893d8fa753" data-do-not-track="true"></script>
+</body>
+</html>

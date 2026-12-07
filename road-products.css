@@ -1,0 +1,94 @@
+/* The road page's product slides: a stop that lists `products` shows them side by side inside its
+   panel. A sideways swipe or trackpad scroll moves between them with native scroll snapping; the
+   pager links and the big chevrons do the same for a mouse and the keyboard. Loaded after road.css,
+   whose variables and .content, .text and .shots rules the slides reuse. */
+
+.slides {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.slides::-webkit-scrollbar { display: none; }
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* The chevrons lie behind the content like a numeral, in the same type. Only the text and the pictures take clicks,
+   not the empty parts of their columns, so they can be clicked wherever they show. */
+.slide .content { pointer-events: none; }
+.slide .content :is(p, h2, a, img) { pointer-events: auto; }
+
+.arrow {
+  position: absolute;
+  right: calc(2vw + var(--rail));
+  bottom: -4vw;
+  color: rgb(17 17 17 / 0.12);
+  font: 400 36vw/0.8 var(--display);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transform: translateY(calc(var(--d) * var(--move-numeral)));
+}
+.arrow:hover { color: rgb(17 17 17 / 0.2); }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pager a { padding: 10px 0; }
+
+/* Desktop screenshots are wider than tall: two of them, one above the other. */
+.shots.wide {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.shots.wide img {
+  flex: none;
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slides { scroll-behavior: smooth; }
+}
+
+@media (max-width: 720px) {
+  .slide { display: block; }
+  .arrow {
+    right: -6px;
+    bottom: calc(var(--bar) - 12px);
+    font-size: 168px;
+  }
+  .pager { order: 3; font-size: 13px; }
+  .shots.wide { flex-direction: row; }
+  .shots.wide img { width: calc(50% - 7px); }
+}
+
+/* Flow (see road.css): the panel is as tall as its tallest slide. The two blocks must stay identical. */
+
+@media (max-height: 640px) {
+  .slides { height: auto; }
+  .slide { min-height: 100vh; min-height: 100svh; }
+}
+.flow .slides { height: auto; }
+.flow .slide { min-height: 100vh; min-height: 100svh; }

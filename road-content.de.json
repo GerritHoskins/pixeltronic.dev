@@ -1,0 +1,239 @@
+{
+  "lang": "de",
+  "url": "/de/",
+  "title": "Mein Weg zum Product Engineer - pixeltronic.dev",
+  "description": "Gerrit, Frontend- und Cross-Platform-Mobile-Entwickler, über 13 Jahre Erfahrung: die Stationen auf dem Weg zum Product Engineer und was jede davon beigetragen hat.",
+  "switch": {
+    "lang": "en",
+    "url": "/",
+    "label": "Sprache auf Englisch umstellen"
+  },
+  "ui": {
+    "timeline": "Zeitleiste",
+    "contact": "Kontakt aufnehmen",
+    "contactShort": "Kontakt",
+    "next": "Nächster Halt ↓",
+    "proof": "Angewandtes Wissen auf GitHub:",
+    "outcome": "Ergebnis",
+    "products": "Meine eigenen Produkte",
+    "productsLink": "Meine Produkte",
+    "productsShort": "Produkte",
+    "previousProduct": "Vorheriges Produkt",
+    "nextProduct": "Nächstes Produkt"
+  },
+  "stops": [
+    {
+      "id": "start",
+      "kind": "hero",
+      "label": "Start",
+      "color": "#ff4b1f",
+      "numeral": "LOS",
+      "meta": "Mein Weg zum Product Engineer",
+      "heading": [
+        "Mein Weg zum",
+        "Product",
+        "Engineer."
+      ],
+      "body": "Auf dem Weg dorthin, wo ein Team heute **an Grenzen stößt**: entscheiden, was **sich zu bauen lohnt**, und **belegen, dass es funktioniert**.",
+      "next": "Start im Jahr 2010 ↓"
+    },
+    {
+      "id": "foundations",
+      "label": "2010",
+      "color": "#ffd84a",
+      "numeral": "2010",
+      "meta": "2010–2017 · Ein Studium und zwei Agenturen",
+      "heading": "Grundlagen",
+      "adds": "Business, Kunden, Verantwortung",
+      "body": "Ein Studium zwischen Wirtschaft und Informatik, danach zwei Agenturen, DROW und triebwerk. Ich habe gelernt, **das Geschäft zu verstehen**, **mit Kunden zu sprechen** und **für das einzustehen, was ich ausliefere**.",
+      "proof": {
+        "href": "https://github.com/GerritHoskins/pixeltronic-webview-browser",
+        "text": "Webview Browser plugin",
+        "note": "ein Plugin, 2023 auf npm veröffentlicht und bis heute gepflegt, mit Migrationshinweisen für alle, die es einsetzen."
+      }
+    },
+    {
+      "id": "iso-gruppe",
+      "label": "2017",
+      "color": "#8fe3b5",
+      "numeral": "2017",
+      "meta": "2017–2019 · Frontend-Entwickler",
+      "heading": "ISO-Gruppe",
+      "adds": "Qualität, wenn es zählt",
+      "body": "Ein **Buchungssystem für eine Fluggesellschaft** in Angular und TypeScript, gebaut mit einem **verteilten Team**. Es muss **für alle funktionieren, jedes Mal**.",
+      "proof": {
+        "href": "https://github.com/GerritHoskins/hushpush",
+        "text": "hushpush",
+        "note": "ein Datenschutz-Check vor dem Push: mit Fuzzing getestet, an einem gelabelten Korpus gemessen, und im Zweifel blockiert er."
+      }
+    },
+    {
+      "id": "apollo-optik",
+      "label": "2019",
+      "color": "#c7c2ff",
+      "numeral": "2019",
+      "meta": "2019–2020 · Frontend-Entwickler",
+      "heading": "Apollo-Optik",
+      "adds": "Architektur und Review",
+      "body": "Omnichannel-Commerce in React und TypeScript: **Architektur** und **Review** des Codes einer externen Agentur. **Code zu beurteilen** ist der größte Teil der Arbeit, sobald Agenten den ersten Entwurf schreiben.",
+      "proof": {
+        "href": "https://github.com/GerritHoskins/charge-portal",
+        "text": "Charge portal migration",
+        "note": "zehn Architekturentscheidungen, typisierte Verträge und Prüfungen, die jede migrierte Route bestehen muss."
+      }
+    },
+    {
+      "id": "bitburst",
+      "label": "2021",
+      "color": "#ffb3d1",
+      "numeral": "2021",
+      "meta": "2021–2023 · Frontend- & Mobile-Entwickler",
+      "heading": "BitBurst",
+      "adds": "Ein Consumer-Produkt ausliefern",
+      "body": "Poll Pay und BitLabs: eine **Vue-Migration**, **native Integrationen und Plugins**, veröffentlicht über die App-Stores. Ich habe gelernt, was **die letzte Meile** verlangt.",
+      "proof": {
+        "href": "https://github.com/GerritHoskins/capacitor-clarity-plugin",
+        "text": "Capacitor Clarity plugin",
+        "note": "Plugin-Handwerk, offen einsehbar."
+      }
+    },
+    {
+      "id": "meinestadt",
+      "label": "2023",
+      "color": "#9fd0ff",
+      "numeral": "2023",
+      "meta": "2023–heute · Frontend- & Mobile-Entwickler",
+      "heading": "meinestadt.de",
+      "adds": "Von Anfang bis Ende, mit KI",
+      "body": "Ich habe auf **jeder Ebene** gearbeitet: am Design-System, an einem **Backend** in Node/TypeScript, an Release-Pipelines. Die KI entwirft, **ein Mensch gibt frei**.",
+      "proof": {
+        "href": "https://github.com/GerritHoskins/mobile-engineering-intelligence",
+        "text": "Mobile Engineering Intelligence",
+        "note": "ein Service, der UNKNOWN antwortet, statt zu raten."
+      }
+    },
+    {
+      "id": "changelens",
+      "label": "Jetzt",
+      "color": "#f4f4f2",
+      "meta": "Jetzt · Mein eigenes Produkt, in Arbeit",
+      "heading": "ChangeLens",
+      "adds": "Produktverantwortung",
+      "body": "Vergleicht zwei Versionen eines Kundenbriefings und zeigt, **was sich geändert hat**, mit der **Quellstelle zu jedem Befund**. Problem, Umsetzung und Ergebnis liegen **ganz bei mir**.",
+      "link": {
+        "href": "https://github.com/GerritHoskins/change-lens",
+        "text": "ChangeLens auf GitHub ↗"
+      },
+      "shots": [
+        {
+          "src": "/changelens-compare.png",
+          "alt": "ChangeLens-Vergleichsansicht: neuere Version auf Brief v3 gesetzt, Teilaktualisierung ausgewählt"
+        },
+        {
+          "src": "/changelens-report.png",
+          "alt": "ChangeLens-Bericht „What changed“ mit Themenfiltern und einem Befund zu einer Frist"
+        },
+        {
+          "src": "/changelens-finding.png",
+          "alt": "ChangeLens-Befund zum Budget mit den zitierten Stellen der älteren und der neueren Version"
+        }
+      ],
+      "products": [
+        {
+          "id": "screenshot-ai",
+          "color": "#d8f06a",
+          "meta": "Jetzt · Mein eigenes Produkt, frühe Phase",
+          "name": "ScreenshotAI",
+          "heading": [
+            "Screenshot",
+            "AI"
+          ],
+          "adds": "Datenschutz vor dem Senden",
+          "body": "Einen Bildschirmbereich aufnehmen und **eine Antwort, den Text und den Code** hinter einem Fehler erhalten. Jede Aufnahme wird **auf dem eigenen Rechner auf Geheimnisse geprüft**, bevor etwas gesendet wird, und **du gibst frei**, was ihn verlässt.",
+          "link": {
+            "href": "https://github.com/GerritHoskins/screenshot-ai",
+            "text": "ScreenshotAI auf GitHub ↗"
+          },
+          "shots": [
+            {
+              "src": "/screenshotai-answer.png",
+              "alt": "ScreenshotAI-Antwort, die einen TypeError erklärt, mit dem Lösungsvorschlag als Codeblock",
+              "width": 1100,
+              "height": 760
+            },
+            {
+              "src": "/screenshotai-review.png",
+              "alt": "ScreenshotAI-Prüfung vor dem Senden: ein API-Schlüssel im aufgenommenen Code ist schwarz abgedeckt",
+              "width": 900,
+              "height": 510
+            }
+          ]
+        },
+        {
+          "id": "house-signal",
+          "color": "#ffc7a1",
+          "meta": "Jetzt · Mein eigenes Produkt, noch nicht veröffentlicht",
+          "name": "HouseSignal",
+          "heading": [
+            "House",
+            "Signal"
+          ],
+          "adds": "Mobil, offline zuerst",
+          "body": "Eine private Haushaltsübersicht für zwei Erwachsene auf iPhone und Android. Ein Eintrag sagt, **wer was wann festgehalten hat**; er behauptet nie, einen tatsächlichen Zustand zu belegen, und die App **funktioniert auch offline**.",
+          "shots": [
+            {
+              "src": "/housesignal-home.png",
+              "alt": "HouseSignal-Startseite mit Karten für Balkonpflanzen, Wäsche und Recycling, jeweils mit dem letzten Eintrag",
+              "width": 1080,
+              "height": 2400
+            },
+            {
+              "src": "/housesignal-history.png",
+              "alt": "HouseSignal-Verlauf einer Karte: ein auf diesem Telefon gespeicherter, noch nicht geteilter Eintrag über dem geteilten Verlauf",
+              "width": 1080,
+              "height": 2400
+            },
+            {
+              "src": "/housesignal-laundry.png",
+              "alt": "HouseSignal-Wäschekarte: eine Abfolge von Einträgen, mit einer auf diesem Telefon gespeicherten Verwerfung",
+              "width": 1080,
+              "height": 2400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product-engineer",
+      "kind": "goal",
+      "label": "Ziel",
+      "color": "#111111",
+      "numeral": "ZIEL",
+      "meta": "Als Nächstes",
+      "heading": "Product Engineer",
+      "body": "Verantwortung von Anfang bis Ende, Mitsprache bei der Architektur und Wirkung, die ich auf das zurückführen kann, was ich gebaut habe.",
+      "contactHeading": "Kontakt aufnehmen",
+      "contacts": [
+        {
+          "label": "E-Mail",
+          "href": "mailto:contact@pixeltronic.dev",
+          "text": "contact@pixeltronic.dev"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/gerrit-hoskins/",
+          "text": "linkedin.com/in/gerrit-hoskins ↗"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/GerritHoskins",
+          "text": "github.com/GerritHoskins ↗"
+        }
+      ],
+      "legal": {
+        "href": "/privacy.html",
+        "text": "Datenschutz (auf Englisch)"
+      }
+    }
+  ]
+}

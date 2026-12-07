@@ -1,0 +1,499 @@
+/* The "road to Product Engineer" page: full-screen stops, one per scroll.
+   Each panel is pinned to the top of the screen, so the next one slides up over it (the curtain).
+   Pinned panels are unreliable snap targets, so a .snap marker per stop, one screen apart,
+   carries the snap point and the id that #links target.
+   road.js writes the scroll position, measured in screens, to --p; every moving layer is offset by
+   (--p - its stop's --i) x a distance, which is zero whenever its stop is at rest. */
+
+@font-face {
+  font-family: 'Anton';
+  src: url('/anton-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #111111;
+  --rule: #5c5c5c;
+  --sticker: #ffffff;
+  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --rail: 64px;
+  --bar: 0px;
+  /* How far each layer travels per screen of scrolling. Negative: further than its panel. */
+  --move-content: -18svh;
+  --move-numeral: 30svh;
+  --move-shot-1: -8svh;
+  --move-shot-2: 12svh;
+  --move-shot-3: -22svh;
+  --turn-sticker: 28deg;
+  --rest-sticker: -3deg;
+}
+
+html {
+  background: var(--ink);
+  scroll-snap-type: y mandatory;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 16px/1.5 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+/* Two tones, so the ring shows on every panel colour and on the dark rail. */
+:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--ink);
+}
+
+/* Controls that stay on screen */
+
+.controls {
+  position: fixed;
+  z-index: 11;
+  top: 14px;
+  right: calc(var(--rail) + 14px);
+  display: flex;
+  gap: 10px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.button.contact {
+  border-color: #ffffff;
+  background: var(--ink);
+  color: #ffffff;
+}
+/* The link is a flex container, which drops the space next to the underlined code. */
+.button .current {
+  margin-left: 0.45em;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.button .current:first-child { margin: 0 0.45em 0 0; }
+
+.timeline {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 0 auto;
+  width: var(--rail);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--rule);
+  background: var(--ink);
+  /* Centre of the current stop's link, as a share of the rail. */
+  --at: calc((var(--s, 0) + 0.5) / var(--n) * 100%);
+}
+.timeline a {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px 0 24px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.timeline a:focus-visible { outline-offset: -5px; box-shadow: none; }
+.timeline :is(.track, .progress) {
+  position: absolute;
+  left: 11px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--rule);
+}
+.timeline .progress {
+  height: var(--at);
+  background: var(--sticker);
+  transition: height 0.25s ease;
+}
+.timeline .marker {
+  position: absolute;
+  left: 3px;
+  top: var(--at);
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sticker);
+  transition: top 0.25s ease;
+}
+
+/* Stops */
+
+.stops { position: relative; }
+.snap {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i) * 100vh);
+  top: calc(var(--i) * 100svh);
+  width: 1px;
+  height: 100vh;
+  height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+.panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-top: 6px solid var(--ink);
+  background: var(--bg);
+  /* Screens between this stop and the scroll position. Zero until road.js sets --p. */
+  --d: calc(var(--p, var(--i)) - var(--i));
+}
+.panel.hero { border-top: 0; }
+.panel.goal { color: #ffffff; }
+
+.numeral {
+  position: absolute;
+  right: calc(2vw + var(--rail));
+  bottom: -4vw;
+  margin: 0;
+  color: rgb(17 17 17 / 0.12);
+  font: 400 36vw/0.8 var(--display);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(calc(var(--d) * var(--move-numeral)));
+}
+.goal .numeral { color: rgb(255 255 255 / 0.1); }
+
+.content {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  /* The top padding keeps the content clear of the fixed buttons. */
+  padding: max(6vh, 72px) calc(clamp(20px, 4vw, 48px) + var(--rail)) 6vh clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(calc(var(--d) * var(--move-content)));
+}
+.content :is(p, h1, h2, h3) { margin: 0; }
+
+:is(.meta, .next, .more), .content h3 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.content h1,
+.content h2 {
+  /* Capped by the screen's height as well as its width, so a short wide window keeps the stop whole. */
+  font: 400 clamp(52px, min(11vw, 22svh), 168px)/0.92 var(--display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.content h1 { font-size: clamp(56px, min(14vw, 19svh), 210px); }
+.with-shots h2 { font-size: clamp(52px, min(9vw, 22svh), 136px); }
+.goal h2 { color: #ff4b1f; font-size: clamp(48px, min(9vw, 20svh), 136px); }
+
+.sticker {
+  align-self: flex-start;
+  padding: 8px 16px;
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--sticker);
+  color: var(--ink);
+  font-size: clamp(15px, 1.6vw, 20px);
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: rotate(calc(var(--d) * var(--turn-sticker) + var(--rest-sticker)));
+}
+.body {
+  max-width: 56ch;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.body strong { padding: 0 0.22em; background: var(--ink); color: var(--bg); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.outcome {
+  max-width: 58ch;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 2px dashed var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.outcome .chip {
+  align-self: flex-start;
+  padding: 2px 8px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.proof {
+  max-width: 58ch;
+  font-weight: 500;
+}
+.proof a { font-weight: 700; }
+:is(.next, .more) {
+  align-self: flex-start;
+  padding: 12px 0;
+}
+
+/* ChangeLens: text on the left, three screenshots on the right */
+
+.with-shots .content {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 48px;
+}
+.with-shots .text {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.with-shots .body { max-width: 50ch; }
+.shots {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+}
+.shots img {
+  display: block;
+  flex: 1 1 90px;
+  min-width: 0;
+  max-width: 168px;
+  height: auto;
+  align-self: flex-start;
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translateY(calc(var(--d) * var(--move))) rotate(var(--tilt));
+}
+.shots img:nth-child(1) { --move: var(--move-shot-1); --tilt: -3deg; }
+.shots img:nth-child(2) { --move: var(--move-shot-2); --tilt: 2deg; }
+.shots img:nth-child(3) { --move: var(--move-shot-3); --tilt: -1deg; }
+
+/* Product Engineer: the goal, with contact details */
+
+.goal .body { max-width: 52ch; }
+.content h3 {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 3px solid #ffffff;
+}
+.contacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contacts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 24px;
+}
+.contacts span {
+  flex: 0 0 96px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.contacts a {
+  font: 400 clamp(22px, 3.2vw, 44px)/1.15 var(--display);
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contacts a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+/* Phone: the rail becomes a bar along the bottom, the buttons move to the two top corners
+   and the content is top aligned. */
+
+@media (max-width: 720px) {
+  :root {
+    --rail: 0px;
+    --bar: calc(56px + env(safe-area-inset-bottom, 0px));
+    --move-content: -100px;
+    --move-numeral: 160px;
+    --move-shot-1: -30px;
+    --move-shot-2: 40px;
+    --move-shot-3: -70px;
+    --turn-sticker: 24deg;
+    --rest-sticker: -2deg;
+  }
+  .controls {
+    left: 16px;
+    right: 16px;
+    justify-content: space-between;
+  }
+  .button { padding: 0 12px; font-size: 13px; }
+  /* Three buttons share a phone's width: two show a shorter label. The link keeps its full text. */
+  .button[data-short] { font-size: 0; }
+  .button[data-short]::after { content: attr(data-short); font-size: 13px; letter-spacing: 0.06em; }
+
+  .timeline {
+    inset: auto 0 0 0;
+    width: auto;
+    height: var(--bar);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    flex-direction: row;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .timeline a {
+    min-width: 0;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0 9px;
+  }
+  .timeline :is(.track, .progress) {
+    left: 0;
+    top: 15px;
+    width: 100%;
+    height: 2px;
+  }
+  .timeline .progress {
+    width: var(--at);
+    transition-property: width;
+  }
+  .timeline .marker {
+    left: var(--at);
+    top: 7px;
+    margin: 0 0 0 -9px;
+    transition-property: left;
+  }
+
+  .panel { display: block; }
+  .numeral {
+    right: -6px;
+    bottom: calc(var(--bar) - 12px);
+    font-size: 168px;
+  }
+  .content,
+  .with-shots .content {
+    padding: 76px 20px calc(var(--bar) + 16px);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 12px;
+  }
+  :is(.meta, .next, .more), .content h3 { font-size: 13px; line-height: 1.35; }
+  .content h1 { font-size: min(64px, 17.5vw); line-height: 0.95; }
+  .content h2,
+  .with-shots h2,
+  .goal h2 { font-size: min(56px, 15.5vw); line-height: 0.95; }
+  .sticker {
+    margin: 2px 0;
+    padding: 6px 12px;
+    box-shadow: 4px 4px 0 var(--ink);
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .body { font-size: 17px; }
+  .with-shots .body { font-size: 16px; }
+  .outcome { padding: 8px 10px; gap: 5px; font-size: 14px; line-height: 1.4; }
+  .proof { font-size: 15px; line-height: 1.4; }
+  :is(.next, .more) { padding: 14px 0; }
+  /* "Next stop" is a desktop aid; on a phone only the hero keeps it. */
+  .panel:not(.hero) .next { display: none; }
+
+  /* One column: the screenshots sit under the paragraph, before anything that follows it. */
+  .with-shots .text { display: contents; }
+  .with-shots .outcome,
+  .with-shots .more { order: 2; }
+  .shots {
+    order: 1;
+    flex: none;
+    gap: 14px;
+    padding: 4px 4px 6px;
+  }
+  .shots img {
+    flex: none;
+    width: 84px;
+    border-width: 2px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .content h3 { margin-top: 8px; padding-top: 12px; }
+  .contacts { gap: 4px; }
+  .contacts li { flex-direction: column; align-items: stretch; gap: 0; }
+  .contacts span { flex: none; font-size: 12px; }
+  .contacts a { padding: 6px 0 8px; font-size: 24px; line-height: 1.2; }
+}
+
+@media (max-width: 359px) { .controls { gap: 6px; } .button { padding: 0 8px; } }
+
+/* Reduced motion: no layer moves and scrolling is not smoothed. Snapping and the curtain stay. */
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { --d: 0; }
+  .timeline .progress,
+  .timeline .marker { transition: none; }
+}
+
+/* Flow: a pinned, fixed-height panel clips anything taller than the screen. On a short window,
+   and whenever road.js finds content taller than the screen (text zoom, long copy), panels return
+   to normal flow, nothing moves, snapping only suggests, and the buttons get a solid bar so the
+   content scrolls under it cleanly. The two blocks below must stay identical. */
+
+@media (max-height: 640px) {
+  html { scroll-snap-type: y proximity; }
+  .snap { position: static; display: block; width: auto; height: 0; scroll-snap-align: none; }
+  .panel { position: relative; height: auto; min-height: 100vh; min-height: 100svh; scroll-snap-align: start; --d: 0; }
+  .controls { top: 0; left: 0; right: var(--rail); padding: 14px 16px; justify-content: space-between; background: var(--ink); }
+  .content,
+  .with-shots .content { padding-top: 96px; }
+}
+html.flow { scroll-snap-type: y proximity; }
+.flow .snap { position: static; display: block; width: auto; height: 0; scroll-snap-align: none; }
+.flow .panel { position: relative; height: auto; min-height: 100vh; min-height: 100svh; scroll-snap-align: start; --d: 0; }
+.flow .controls { top: 0; left: 0; right: var(--rail); padding: 14px 16px; justify-content: space-between; background: var(--ink); }
+.flow .content,
+.flow .with-shots .content { padding-top: 96px; }
+.legal { margin-top: 28px; font-size: 13px; }
