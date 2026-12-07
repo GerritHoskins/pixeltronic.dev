@@ -1,0 +1,77 @@
+:root {
+  --primary: #94b4c1;
+  --primary-light: #c1d4dd;
+  --primary-dark: #547792;
+  /* Text accents need more contrast than the decorative and button blue. */
+  --text-accent: #3b5b73;
+  --bg: #eae0cf;
+  --bg-secondary: #f5f1e8;
+  --text: #213448;
+  --text-light: #536478;
+  --border: #d4cbc0;
+  --shadow: 0 1px 3px rgba(33, 52, 72, 0.1), 0 1px 2px rgba(33, 52, 72, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(33, 52, 72, 0.1);
+  --surface: #f5f1e8;
+  --bg-deep: #ddd1bc;
+  --mono: "DM Mono", monospace;
+  --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Controls: solid buttons, hover wash and text selection, on every page. */
+  --action: #213448; --action-text: #f5f1e8; --hover: rgba(33,52,72,.06); --highlight: var(--primary-light);
+  /* Tokens read by the avatar guide (shadow DOM inherits custom properties). */
+  --paper: var(--bg); --paper-2: var(--bg-secondary); --ink: var(--text); --muted: var(--text-light); --line: var(--border);
+  --accent: var(--primary-dark); --accent-soft: var(--primary); --accent-faint: var(--primary-light); --on-accent: #fff;
+  --ok: #5b8d75; --ok-text: #2a6a3c; --err: #b3261e;
+  --radius-s: 2px; --radius-m: 3px; --radius-l: 4px; --radius-round: 50%;
+  --font-sans: Manrope; --font-mono: "DM Mono";
+}
+
+/* Light is the default, as in the boards; dark is the visitor's choice from the header toggle. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a2635;
+  --bg-secondary: #213448;
+  --text: #eae0cf;
+  --text-light: #c1cad6;
+  --text-accent: #a6c7d6;
+  --border: #3d4f66;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  --surface: #26384b;
+  --bg-deep: #213448;
+  --action: #a6c7d6; --action-text: #1a2635; --hover: rgba(234,224,207,.07); --highlight: #3d4f66;
+  --ok-text: #8fd3a0; --err: #ff9b9b;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+/* Contain horizontal orbit overflow without changing its geometry. */
+main { overflow-x: clip; }
+a { color: inherit; }
+h1, h2, h3, p { margin-top: 0; }
+::selection { background: var(--highlight); color: var(--text); }
+:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; }
+.skip-link { position: fixed; top: 12px; left: 16px; z-index: 100; transform: translateY(calc(-100% - 24px)); padding: 10px 14px; background: var(--text); color: var(--bg); }
+.skip-link:focus { transform: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Page bar on every page (partials/site-bar.html; the home page writes its own with the same
+   classes and adds its fixed-screen layout in orbit.css). Only weights 400, 600 and 700 are loaded. */
+.orbit-bar { display: flex; align-items: center; gap: 2px; min-height: 56px; padding: 6px 40px 6px 48px; max-width: 1400px; width: 100%; margin: 0 auto; }
+.orbit-wordmark { flex: 1; font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+/* <theme-toggle> adds behaviour only, so its button stays the bar's flex item. Until the element is
+   defined the button keeps its space but is not shown: no dead control without JavaScript, no shift with it. */
+theme-toggle { display: contents; }
+theme-toggle:not(:defined) > button { visibility: hidden; }
+#theme { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; min-height: 44px; margin-left: auto; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-light); cursor: pointer; }
+#theme:hover { background: var(--hover); color: var(--text); }
+#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) { .orbit-bar { padding: 6px 12px 6px 20px; } }
+
+/* Document pages (access, privacy, 404). */
+.eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--text-light); font: 400 .75rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.text-link { font-size: .77rem; font-weight: 700; text-decoration: none; transition: color .2s ease; }
+.text-link:hover { color: var(--text-accent); }
+.text-link span { color: var(--text-accent); padding-left: 6px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
