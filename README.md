@@ -4,7 +4,7 @@ A static site whose home page is “My road to Product Engineer”: a full-scree
 
 ## Source and generated files
 
-Edit `road-template.html`, `road.css`, `road-products.css` and `road.js` for the home page, the two content files (below) for its text, and `privacy.html` / `404.html` for the supporting pages, which share `styles.css` (colour tokens, the top bar, the theme button). The fonts, the screenshots and the icons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) are required build inputs. `favicon.svg` is the icon source; after changing it, run `npm run build:icons` to regenerate the `.ico` and touch icon. `robots.txt` and `sitemap.xml` ship as-is; `404.html` is served for missing paths at any depth, so its local URLs must stay root-relative.
+Edit `road-template.html`, `road.css`, `road-products.css` and `road.js` for the home page, the two content files (below) for its text, and `privacy.html` / `404.html` for the supporting pages, which share `styles.css` (the road page's look for a document: its fonts, the top bar, the theme button). The fonts, the screenshots and the icons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) are required build inputs. `favicon.svg` is the icon source; after changing it, run `npm run build:icons` to regenerate the `.ico` and touch icon. `robots.txt` and `sitemap.xml` ship as-is; `404.html` is served for missing paths at any depth, so its local URLs must stay root-relative.
 
 Markup that pages repeat lives in `partials/`: the head boilerplate with the theme bootstrap script, the analytics tags, the top bar and the theme button. A page pulls one in with `<!-- include: partials/name.html -->` alone on its line; a partial may include another. The build expands includes before it validates a page, so a change to a partial reaches every page that uses it. The home page uses only the analytics partial. `theme-toggle.js` defines the `<theme-toggle>` element that wires the theme button on the privacy page; the button stays hidden until that script has run.
 
@@ -60,7 +60,7 @@ After building, serve only the release directory on loopback:
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/` (or the port given in `PORT`). A normal browser preview downloads Cloudflare Analytics and the statistics script, and on the privacy and not-found pages Google Fonts. Use the offline browser tests for a preview that blocks those requests.
+Open `http://127.0.0.1:4173/` (or the port given in `PORT`). A normal browser preview downloads Cloudflare Analytics and the statistics script. Use the offline browser tests for a preview that blocks those requests.
 
 ## Release acceptance
 

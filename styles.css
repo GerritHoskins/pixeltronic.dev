@@ -1,77 +1,152 @@
-:root {
-  --primary: #94b4c1;
-  --primary-light: #c1d4dd;
-  --primary-dark: #547792;
-  /* Text accents need more contrast than the decorative and button blue. */
-  --text-accent: #3b5b73;
-  --bg: #eae0cf;
-  --bg-secondary: #f5f1e8;
-  --text: #213448;
-  --text-light: #536478;
-  --border: #d4cbc0;
-  --shadow: 0 1px 3px rgba(33, 52, 72, 0.1), 0 1px 2px rgba(33, 52, 72, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(33, 52, 72, 0.1);
-  --surface: #f5f1e8;
-  --bg-deep: #ddd1bc;
-  --mono: "DM Mono", monospace;
-  --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  /* Controls: solid buttons, hover wash and text selection, on every page. */
-  --action: #213448; --action-text: #f5f1e8; --hover: rgba(33,52,72,.06); --highlight: var(--primary-light);
-  /* Tokens read by the avatar guide (shadow DOM inherits custom properties). */
-  --paper: var(--bg); --paper-2: var(--bg-secondary); --ink: var(--text); --muted: var(--text-light); --line: var(--border);
-  --accent: var(--primary-dark); --accent-soft: var(--primary); --accent-faint: var(--primary-light); --on-accent: #fff;
-  --ok: #5b8d75; --ok-text: #2a6a3c; --err: #b3261e;
-  --radius-s: 2px; --radius-m: 3px; --radius-l: 4px; --radius-round: 50%;
-  --font-sans: Manrope; --font-mono: "DM Mono";
+/* The supporting pages (privacy, page not found), in the look of the road page: its two typefaces,
+   ink on paper, thick rules and hard-shadowed buttons. The road page itself uses road.css. */
+
+@font-face {
+  font-family: 'Anton';
+  src: url('/anton-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-/* Light is the default, as in the boards; dark is the visitor's choice from the header toggle. */
+:root {
+  --ink: #111111;
+  --paper: #f4f4f2;
+  --bg: var(--paper);
+  --text: var(--ink);
+  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+}
+/* Light is the default; dark is the visitor's choice from the button in the bar. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1a2635;
-  --bg-secondary: #213448;
-  --text: #eae0cf;
-  --text-light: #c1cad6;
-  --text-accent: #a6c7d6;
-  --border: #3d4f66;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-  --surface: #26384b;
-  --bg-deep: #213448;
-  --action: #a6c7d6; --action-text: #1a2635; --hover: rgba(234,224,207,.07); --highlight: #3d4f66;
-  --ok-text: #8fd3a0; --err: #ff9b9b;
+  --bg: var(--ink);
+  --text: var(--paper);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-/* Contain horizontal orbit overflow without changing its geometry. */
-main { overflow-x: clip; }
-a { color: inherit; }
-h1, h2, h3, p { margin-top: 0; }
-::selection { background: var(--highlight); color: var(--text); }
-:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; }
-.skip-link { position: fixed; top: 12px; left: 16px; z-index: 100; transform: translateY(calc(-100% - 24px)); padding: 10px 14px; background: var(--text); color: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.55 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+::selection { background: var(--text); color: var(--bg); }
+/* Two tones, so the ring shows on the paper and on the dark bar. */
+:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--ink);
+}
+:root[data-theme="dark"] :focus-visible { box-shadow: none; }
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 100;
+  transform: translateY(calc(-100% - 24px));
+  padding: 10px 14px;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 700;
+}
 .skip-link:focus { transform: none; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Page bar on every page (partials/site-bar.html; the home page writes its own with the same
-   classes and adds its fixed-screen layout in orbit.css). Only weights 400, 600 and 700 are loaded. */
-.orbit-bar { display: flex; align-items: center; gap: 2px; min-height: 56px; padding: 6px 40px 6px 48px; max-width: 1400px; width: 100%; margin: 0 auto; }
-.orbit-wordmark { flex: 1; font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+/* The bar (partials/site-bar.html) is ink in both themes, like the road page's timeline rail. */
+.orbit-bar {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 0 clamp(20px, 4vw, 48px);
+  border-bottom: 3px solid var(--text);
+  background: var(--ink);
+  color: #ffffff;
+}
+.orbit-wordmark {
+  margin-right: auto;
+  padding: 8px 0;
+  font: 400 24px/1 var(--display);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
 /* <theme-toggle> adds behaviour only, so its button stays the bar's flex item. Until the element is
    defined the button keeps its space but is not shown: no dead control without JavaScript, no shift with it. */
 theme-toggle { display: contents; }
 theme-toggle:not(:defined) > button { visibility: hidden; }
-#theme { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; min-height: 44px; margin-left: auto; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-light); cursor: pointer; }
-#theme:hover { background: var(--hover); color: var(--text); }
-#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 600px) { .orbit-bar { padding: 6px 12px 6px 20px; } }
+#theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid #ffffff;
+  background: var(--ink);
+  color: #ffffff;
+  cursor: pointer;
+}
+#theme:hover { background: #ffffff; color: var(--ink); }
+#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-/* Document pages (access, privacy, 404). */
-.eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--text-light); font: 400 .75rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.text-link { font-size: .77rem; font-weight: 700; text-decoration: none; transition: color .2s ease; }
-.text-link:hover { color: var(--text-accent); }
-.text-link span { color: var(--text-accent); padding-left: 6px; }
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+.doc {
+  width: min(760px, calc(100% - 2 * clamp(20px, 4vw, 48px)));
+  margin: 0 auto;
+  padding: clamp(48px, 9vh, 96px) 0 96px;
+}
+.doc :is(h1, h2, p) { margin: 0; }
+.doc :is(.eyebrow, .meta) {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.doc h1 {
+  margin: 14px 0;
+  font: 400 clamp(48px, 13vw, 112px)/0.92 var(--display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.doc h2 {
+  margin: 48px 0 14px;
+  padding-top: 18px;
+  border-top: 3px solid var(--text);
+  font: 400 clamp(26px, 4vw, 34px)/1 var(--display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.doc p { max-width: 64ch; text-wrap: pretty; }
+.doc p + p { margin-top: 14px; }
+.doc .meta + p { margin-top: 28px; font-size: 19px; font-weight: 500; line-height: 1.4; }
+.doc strong {
+  padding: 0 0.22em;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 40px;
+  padding: 0 16px;
+  border: 3px solid var(--text);
+  box-shadow: 4px 4px 0 var(--text);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+:root[data-theme="dark"] .back { background: var(--ink); color: #ffffff; }
