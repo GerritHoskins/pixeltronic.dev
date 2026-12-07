@@ -230,6 +230,34 @@ for (const [language, path] of pages) {
   }
 }
 
+// A heading is sized to its column, which stops growing on a wide screen, so that no word is cut in two.
+for (const [language, path] of pages) {
+  test(`${language}: no heading breaks inside a word, from a phone to an ultrawide screen`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[320, 640], [390, 844], [721, 900], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [2000, 1000], [2560, 1440], [3440, 1440]]) {
+      await page.setViewportSize({ width, height });
+      const split = await page.evaluate(() => {
+        const split = [];
+        for (const heading of document.querySelectorAll('.content :is(h1, h2)')) {
+          const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            for (const word of node.textContent.matchAll(/\S+/g)) {
+              const range = document.createRange();
+              range.setStart(node, word.index);
+              range.setEnd(node, word.index + word[0].length);
+              const tops = [...range.getClientRects()].filter(box => box.width > 0).map(box => Math.round(box.top));
+              if (Math.max(...tops) - Math.min(...tops) > 4) split.push(word[0]);
+            }
+          }
+        }
+        return split;
+      });
+      expect(split, `${width} × ${height}`).toEqual([]);
+    }
+  });
+}
+
 test('both layouts fit phone, tablet and desktop widths', async ({ page }) => {
   for (const [, path] of pages) {
     await page.goto(path);

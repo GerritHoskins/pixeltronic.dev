@@ -209,7 +209,7 @@ a { color: inherit; }
   transform: translateY(calc(var(--d) * var(--move-content)));
 }
 .content :is(p, h1, h2, h3) { margin: 0; }
-
+.content { --col: calc(min(100vw, 1360px) - 2 * clamp(20px, 4vw, 48px) - var(--rail)); } /* the text column's width; half of it beside screenshots */
 :is(.meta, .next, .more), .content h3 {
   font-size: 14px;
   font-weight: 700;
@@ -218,14 +218,14 @@ a { color: inherit; }
 }
 .content h1,
 .content h2 {
-  /* Capped by the screen's height as well as its width, so a short wide window keeps the stop whole. */
-  font: 400 clamp(52px, min(11vw, 22svh), 168px)/0.92 var(--display);
+  /* Capped by the screen's height (a short wide window keeps the stop whole) and the column's width (no word is split). */
+  font: 400 clamp(52px, min(11vw, 22svh, var(--col) * 0.17), 168px)/0.92 var(--display);
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.content h1 { font-size: clamp(56px, min(14vw, 19svh), 210px); }
-.with-shots h2 { font-size: clamp(52px, min(9vw, 22svh), 136px); }
-.goal h2 { color: #ff4b1f; font-size: clamp(48px, min(9vw, 20svh), 136px); }
+.content h1 { font-size: clamp(56px, min(14vw, 19svh, var(--col) * 0.2), 210px); }
+.with-shots h2 { font-size: clamp(52px, min(9vw, 22svh, var(--col) * 0.1), 136px); }
+.goal h2 { color: #ff4b1f; font-size: clamp(48px, min(9vw, 20svh, var(--col) * 0.17), 136px); }
 
 .sticker {
   align-self: flex-start;
@@ -427,7 +427,7 @@ a { color: inherit; }
   .content h1 { font-size: min(64px, 17.5vw); line-height: 0.95; }
   .content h2,
   .with-shots h2,
-  .goal h2 { font-size: min(56px, 15.5vw); line-height: 0.95; }
+  .goal h2 { font-size: min(56px, 15.5vw, (100vw - 40px) * 0.17); line-height: 0.95; }
   .sticker {
     margin: 2px 0;
     padding: 6px 12px;
