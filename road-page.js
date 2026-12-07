@@ -55,6 +55,9 @@ export function validateRoadContent(content, name) {
   check(content.stops.at(-1).kind === 'goal', name, 'must end on the goal stop that "Get in touch" opens.');
 }
 
+// A stop or product may state one `link` or a list of them; each is its own line.
+const more = item => [].concat(item.link ?? []).map(({ href, text }) => link(href, text, 'more'));
+
 function link(href, text, className) {
   const external = /^https?:/.test(href) ? ' rel="noopener"' : '';
   return `<a${className ? ` class="${className}"` : ''} href="${escapeHtml(href)}"${external}>${escapeHtml(text)}</a>`;
@@ -102,7 +105,7 @@ function slides(stop, ui) {
   items.forEach((item, at) => {
     const previous = items[at - 1];
     const next = items[at + 1];
-    const tail = item.link ? [link(item.link.href, item.link.text, 'more')] : [];
+    const tail = more(item);
     tail.push('<p class="pager">',
       previous ? `  <a href="#product-${previous.id}" aria-label="${escapeHtml(`${ui.previousProduct}: ${name(previous)}`)}">← ${escapeHtml(name(previous))}</a>` : '',
       `  <span>${at + 1} / ${items.length}</span>`,
@@ -127,7 +130,7 @@ function panel(stop, index, content) {
   const { ui, stops } = content;
   const next = stops[index + 1];
   const tail = [];
-  if (stop.link) tail.push(link(stop.link.href, stop.link.text, 'more'));
+  if (stop.link) tail.push(...more(stop));
   else if (next && stop.kind !== 'goal') tail.push(link(`#${next.id}`, stop.next ?? ui.next, 'next'));
   const classes = ['panel', stop.kind, stop.shots && !stop.products && 'with-shots', stop.products && 'with-products'].filter(Boolean).join(' ');
   const lines = [

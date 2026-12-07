@@ -120,10 +120,10 @@
       "heading": "ChangeLens",
       "adds": "Product ownership",
       "body": "Compares two versions of a client brief and shows **what changed**, with the **source passage behind every finding**. The problem, the build and the result are **all mine**.",
-      "link": {
-        "href": "https://github.com/GerritHoskins/change-lens",
-        "text": "ChangeLens on GitHub ↗"
-      },
+      "link": [
+        { "href": "https://github.com/GerritHoskins/change-lens", "text": "ChangeLens on GitHub ↗" },
+        { "href": "https://changelens.pixeltronic.dev/", "text": "ChangeLens landing page ↗" }
+      ],
       "shots": [
         {
           "src": "/changelens-compare.png",
