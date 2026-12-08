@@ -25,9 +25,19 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Normally about 30 seconds. A stalled package mirror should fail fast, not use up the job's 20 minutes.
       - run: npx playwright install --with-deps chromium firefox webkit
+        timeout-minutes: 5
       - run: npm run build:portfolio
       - run: npm run check
+      - name: Keep traces and screenshots of failed browser checks
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Verify committed generated files
         run: git diff --exit-code -- index.html dist
       - name: Package tested release
