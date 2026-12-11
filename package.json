@@ -13,7 +13,8 @@
     "check:unit": "node --test tests/*.test.mjs",
     "check:types": "tsc -p jsconfig.json",
     "check:browser": "playwright test",
-    "build:icons": "node scripts/icons.mjs"
+    "build:icons": "node scripts/icons.mjs",
+    "build:social": "node scripts/social.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",

@@ -93,12 +93,34 @@ test('the home pages ship without placeholders or inline scripts and point at ea
     const other = language === 'en' ? 'de' : 'en';
     assert.match(html, new RegExp(`<html lang="${language}">`));
     assert.doesNotMatch(html, /\[[^\]<>"]*\]/, 'bracketed placeholder in the shipped page');
-    assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)/i, 'inline script');
+    assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)(?! type="application\/ld\+json">)/i, 'inline script');
     for (const [code, url] of [['en', '/'], ['de', '/de/'], ['x-default', '/']]) assert.ok(html.includes(`<link rel="alternate" hreflang="${code}" href="https://pixeltronic.dev${url}">`), `missing ${code} alternate`);
     assert.ok(html.includes(`<link rel="canonical" href="https://pixeltronic.dev${language === 'de' ? '/de/' : '/'}">`), 'wrong canonical address');
     assert.ok(html.includes(`<a class="button language" href="${other === 'de' ? '/de/' : '/'}" hreflang="${other}"`), 'wrong language link');
     assert.doesNotMatch(html, /noindex/, 'the home page must be indexable');
     assert.ok(read('dist/sitemap.xml').toString().includes(`<loc>https://pixeltronic.dev${language === 'de' ? '/de/' : '/'}</loc>`), 'missing from the sitemap');
     assert.doesNotMatch(html, /tel:|\+49/, 'no phone number appears on the page');
+  }
+});
+
+// What search results and link previews show.
+test('the home pages name their author and ship their own link preview', () => {
+  for (const [language, url] of [['en', '/'], ['de', '/de/']]) {
+    const html = read(`dist${url}index.html`).toString();
+    const meta = property => html.match(new RegExp(`<meta property="${property}" content="([^"]+)">`))?.[1];
+    assert.match(html, /<title>[^<]*Gerrit Hoskins[^<]*<\/title>/);
+    assert.match(html, /<meta name="description" content="[^"]*Gerrit Hoskins/);
+    assert.equal(meta('og:url'), `https://pixeltronic.dev${url}`);
+    assert.equal(meta('og:image'), `https://pixeltronic.dev/social-${language}.png`);
+    // Width and height sit at bytes 16 and 20 of a PNG.
+    const image = read(`dist/social-${language}.png`);
+    assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)].map(String), [meta('og:image:width'), meta('og:image:height')]);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const person = graph.find(node => node['@type'] === 'Person');
+    assert.equal(person.name, 'Gerrit Hoskins');
+    for (const profile of person.sameAs) assert.ok(html.includes(`href="${profile}"`), `${profile} is not linked on the page`);
+    assert.equal(person.sameAs.length, 2);
+    assert.equal(graph.find(node => node['@type'] === 'ProfilePage').mainEntity['@id'], person['@id']);
+    assert.doesNotMatch(JSON.stringify(graph), /@pixeltronic|mailto:/, 'the email address stays out of the structured data');
   }
 });
