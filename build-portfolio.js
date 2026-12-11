@@ -14,6 +14,8 @@ const sources = new Map([
   ['favicon.ico', 'favicon.ico'],
   ['favicon.svg', 'favicon.svg'],
   ['apple-touch-icon.png', 'apple-touch-icon.png'],
+  ['social-en.png', 'social-en.png'],
+  ['social-de.png', 'social-de.png'],
   ['robots.txt', 'robots.txt'],
   ['sitemap.xml', 'sitemap.xml'],
 

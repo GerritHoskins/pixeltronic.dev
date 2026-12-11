@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sourceNames = ['privacy.html', '404.html', 'styles.css', 'theme-toggle.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'road.css', 'road-products.css', 'road.js', 'anton-latin.woff2', 'inter-latin.woff2', 'font-licenses.txt', 'changelens-compare.png', 'changelens-report.png', 'changelens-finding.png', 'screenshotai-answer.png', 'screenshotai-review.png', 'housesignal-home.png', 'housesignal-history.png', 'housesignal-laundry.png'];
+const sourceNames = ['privacy.html', '404.html', 'styles.css', 'theme-toggle.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'social-en.png', 'social-de.png', 'robots.txt', 'sitemap.xml', 'road.css', 'road-products.css', 'road.js', 'anton-latin.woff2', 'inter-latin.woff2', 'font-licenses.txt', 'changelens-compare.png', 'changelens-report.png', 'changelens-finding.png', 'screenshotai-answer.png', 'screenshotai-review.png', 'housesignal-home.png', 'housesignal-history.png', 'housesignal-laundry.png'];
 // Each source is copied under its own name. The home page is rendered instead: one template and
 // one content file per language, the default language at the root and each other in a directory.
 const roadSources = ['road-template.html', 'road-content.en.json', 'road-content.de.json'];

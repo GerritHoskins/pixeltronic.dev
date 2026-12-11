@@ -1,8 +1,10 @@
 {
   "lang": "en",
   "url": "/",
-  "title": "My road to Product Engineer - pixeltronic.dev",
-  "description": "Gerrit, frontend and cross-platform mobile developer, 13+ years: the stops on the way to Product Engineer, and what each one added.",
+  "title": "Gerrit Hoskins - Frontend & Mobile Developer",
+  "jobTitle": "Frontend & Mobile Developer",
+  "socialAlt": "From pixels to product. Gerrit Hoskins, Frontend & Mobile Developer",
+  "description": "Gerrit Hoskins, frontend and cross-platform mobile developer, 13+ years: the stops on the way to Product Engineer, and what each one added.",
   "switch": {
     "lang": "de",
     "url": "/de/",

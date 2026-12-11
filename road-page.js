@@ -16,7 +16,7 @@ export function validateRoadContent(content, name) {
   // An example outcome such as "[X]%" is a placeholder, not a fact, and must never ship.
   const placeholder = JSON.stringify(content).match(/\[[^\]"]*\]/);
   check(!placeholder, name, `contains a bracketed placeholder: ${placeholder?.[0]}`);
-  for (const key of ['lang', 'url', 'title', 'description']) {
+  for (const key of ['lang', 'url', 'title', 'description', 'jobTitle', 'socialAlt']) {
     check(typeof content[key] === 'string' && content[key], name, `needs a ${key}.`);
   }
   for (const key of ['lang', 'url', 'label']) {
@@ -173,6 +173,28 @@ function timeline(content) {
   ].join('\n');
 }
 
+const origin = 'https://pixeltronic.dev';
+const locales = { en: 'en_US', de: 'de_DE' };
+
+// Tells search engines whose page this is. The profiles are the web links among the contacts; the
+// email address stays out. This is a data block, which the browser never runs, so the CSP needs no hash.
+function structuredData({ lang, url, title, description, jobTitle, stops }) {
+  const person = `${origin}/#person`;
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'pixeltronic.dev', publisher: { '@id': person } },
+      { '@type': 'ProfilePage', '@id': `${origin}${url}#page`, url: `${origin}${url}`, name: title, description, inLanguage: lang, isPartOf: { '@id': `${origin}/#website` }, mainEntity: { '@id': person } },
+      {
+        '@type': 'Person', '@id': person, name: 'Gerrit Hoskins', url: `${origin}/`, jobTitle,
+        sameAs: (stops.at(-1).contacts ?? []).map(({ href }) => href).filter(href => href.startsWith('https:')),
+      },
+    ],
+  };
+  // "<" is escaped so that no text can close the script element.
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 /**
  * @param {string} template road-template.html
  * @param {any} content the page's own language file, already validated
@@ -181,12 +203,17 @@ function timeline(content) {
 export function renderRoad(template, content, languages) {
   const alternates = [...languages, { lang: 'x-default', url: languages[0].url }].map(({ lang, url }) =>
     `  <link rel="alternate" hreflang="${lang}" href="https://pixeltronic.dev${url}">`).join('\n');
+  const localeTags = languages.map(({ lang }) =>
+    `  <meta property="og:locale${lang === content.lang ? '' : ':alternate'}" content="${locales[lang]}">`).join('\n');
   const values = {
     lang: content.lang,
     title: escapeHtml(content.title),
     description: escapeHtml(content.description),
     url: content.url,
     alternates,
+    locales: localeTags,
+    socialAlt: escapeHtml(content.socialAlt),
+    structuredData: structuredData(content),
     count: String(content.stops.length),
     controls: controls(content, languages),
     timeline: timeline(content),
