@@ -118,7 +118,7 @@ function slides(stop, ui) {
     const ways = previous && next ? ` data-back="product-${previous.id}" data-on="product-${next.id}"` : '';
     lines.push(
       `  <div class="slide${item.shots ? ' with-shots' : ''}" id="product-${item.id}" style="--bg: ${item.color}">`,
-      `    <span class="arrow" aria-hidden="true" data-go="product-${target.id}"${ways}>${next ? '&gt;&gt;&gt;' : '&lt;&lt;&lt;'}</span>`,
+      `    <span class="arrow${next ? '' : ' back'}" aria-hidden="true" data-go="product-${target.id}"${ways}>${`<span>${next ? '&gt;' : '&lt;'}</span>`.repeat(3)}</span>`,
       ...block(item, 'h2', ui, tail.filter(Boolean)).map(line => `    ${line}`),
       '  </div>');
   });

@@ -180,7 +180,11 @@
             "Signal"
           ],
           "adds": "Mobile, offline first",
-          "body": "A private household board for two adults on iPhone and Android. A report says **who recorded what, and when**; it never claims to prove a physical condition, and it **keeps working offline**.",
+          "body": "A private household board for two adults on iPhone and Android, built with **React Native** and **PostgreSQL**. A report says **who recorded what, and when**, not that it is true. The app **keeps working offline**.",
+          "link": {
+            "href": "https://github.com/GerritHoskins/house-signal",
+            "text": "HouseSignal on GitHub ↗"
+          },
           "shots": [
             {
               "src": "/housesignal-home.png",

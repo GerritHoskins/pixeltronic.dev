@@ -26,6 +26,8 @@
   background: var(--bg);
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  /* The panel's top border: a link to a slide must come to rest on the stop, not below its border. */
+  scroll-margin-top: 6px;
 }
 /* The chevrons lie behind the content like a numeral, in the same type. Only the text and the pictures take clicks,
    not the empty parts of their columns, so they can be clicked wherever they show. */
@@ -36,14 +38,14 @@
   position: absolute;
   right: calc(2vw + var(--rail));
   bottom: -4vw;
-  color: rgb(17 17 17 / 0.12);
+  color: rgb(17 17 17 / 0.2);
   font: 400 36vw/0.8 var(--display);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
   transform: translateY(calc(var(--d) * var(--move-numeral)));
 }
-.arrow:hover { color: rgb(17 17 17 / 0.2); }
+.arrow:hover { color: rgb(17 17 17 / 0.3); }
 
 .pager {
   display: flex;
@@ -68,8 +70,17 @@
   max-width: 400px;
 }
 
+/* A wave runs through the chevrons the way they point. It ends within five seconds, so it needs no
+   pause control, and its darkest tint keeps text that lies over a chevron readable. */
 @media (prefers-reduced-motion: no-preference) {
   .slides { scroll-behavior: smooth; }
+  .hint .arrow span { animation: chevron-wave 1.5s ease-in-out calc(400ms + var(--turn, 0) * 150ms) 3; }
+  .arrow span:nth-child(2) { --turn: 1; }
+  .arrow:not(.back) span:nth-child(3), .arrow.back span:nth-child(1) { --turn: 2; }
+}
+@keyframes chevron-wave {
+  0%, 60%, 100% { color: inherit; }
+  25% { color: rgb(17 17 17 / 0.4); }
 }
 
 @media (max-width: 720px) {
