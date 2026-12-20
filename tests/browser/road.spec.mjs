@@ -96,6 +96,29 @@ for (const [language, path] of pages) {
     }
   });
 
+  test(`${language}: a URL with a product's hash loads at that product`, async ({ page, browserName }) => {
+    for (const id of ['house-signal', 'screenshot-ai', 'changelens']) {
+      await page.goto('about:blank');
+      await page.goto(`${path}#product-${id}`);
+      await restsOn(page, 6);
+      await expect(page.locator(`#product-${id}`)).toBeInViewport({ ratio: 0.99 });
+    }
+    // A link followed while the page is already open.
+    await page.evaluate(() => { scrollTo(0, 0); location.hash = '#product-house-signal'; });
+    await restsOn(page, 6);
+    await expect(page.locator('#product-house-signal')).toBeInViewport({ ratio: 0.99 });
+    // A reload keeps the product, but does not pull back a reader who has moved to another stop.
+    // WebKit itself returns to the link's target on every reload, so only the first part holds there.
+    await page.reload();
+    await restsOn(page, 6);
+    await expect(page.locator('#product-house-signal')).toBeInViewport({ ratio: 0.99 });
+    if (browserName === 'webkit') return;
+    await page.evaluate(() => document.getElementById('iso-gruppe').scrollIntoView());
+    await restsOn(page, 2);
+    await page.reload();
+    await restsOn(page, 2);
+  });
+
   test(`${language}: "Get in touch" lands on the last stop from every stop`, async ({ page }) => {
     for (let index = 0; index < stopIds.length; index += 1) {
       await page.goto('about:blank');
@@ -228,6 +251,23 @@ for (const [language, path] of pages) {
       }
     });
   }
+}
+
+// One stop too tall for the screen switches the whole page to normal flow, so copy must stay short
+// enough for the stops to fill one screen each on the usual phones.
+for (const [language, path] of pages) {
+  test(`${language}: every stop fits one screen on common phones`, async ({ page }) => {
+    for (const viewport of [{ width: 375, height: 812 }, { width: 390, height: 844 }, { width: 412, height: 915 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const tooTall = await page.evaluate(() => [...document.querySelectorAll('.panel .content')]
+        .filter(content => content.offsetHeight > innerHeight)
+        .map(content => `${content.querySelector('h1, h2').id}: ${content.offsetHeight}px`));
+      expect(tooTall, `${viewport.width} x ${viewport.height}`).toEqual([]);
+      await expect(page.locator('html')).not.toHaveClass(/flow/);
+    }
+  });
 }
 
 // A heading is sized to its column, which stops growing on a wide screen, so that no word is cut in two.
@@ -373,6 +413,39 @@ test('the Now stop shows its products one at a time: pager links, the big arrow 
   await expect(middle).toHaveText('<<<');
   await page.keyboard.press('ArrowLeft');
   await shown('changelens');
+});
+
+test.describe('with motion allowed, the product chevrons', () => {
+  test.use({ reducedMotion: 'no-preference' });
+  const waves = page => page.locator('#product-changelens .arrow span').evaluateAll(chevrons => chevrons
+    .flatMap(chevron => chevron.getAnimations()).map(({ effect }) => effect.getComputedTiming().endTime));
+
+  test('wave for under five seconds when the stop appears, until the reader changes slides', async ({ page }) => {
+    await page.goto('/');
+    await restsOn(page, 0);
+    expect(await waves(page)).toEqual([]);
+    await page.locator('.timeline a').nth(6).click();
+    await expect.poll(async () => (await waves(page)).length).toBe(3);
+    // The first 400 ms are a still delay.
+    expect(Math.max(...await waves(page)) - 400).toBeLessThan(5000);
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#product-screenshot-ai')).toBeInViewport({ ratio: 0.99 });
+    await expect(page.locator('.slides.hint')).toHaveCount(0);
+    // It does not come back on a later visit to the stop.
+    await page.locator('.timeline a').nth(2).click();
+    await restsOn(page, 2);
+    await page.locator('.timeline a').nth(6).click();
+    await restsOn(page, 6);
+    await expect(page.locator('.slides.hint')).toHaveCount(0);
+  });
+
+  test('still wave for a reader who followed a link to one product', async ({ page }) => {
+    await page.goto('/#product-house-signal');
+    await restsOn(page, 6);
+    await expect(page.locator('#product-house-signal')).toBeInViewport({ ratio: 0.99 });
+    await page.waitForTimeout(500);
+    await expect(page.locator('.slides.hint')).toHaveCount(1);
+  });
 });
 
 test('umami receives the stops and products a reader sees and the actions they take', async ({ page }) => {

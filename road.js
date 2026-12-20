@@ -36,8 +36,23 @@ function viewed() {
   // A stop with product slides also reports the product it shows.
   const slides = panels[current].querySelector('.slides');
   if (!slides) return;
-  const slide = slides.children[Math.round(slides.scrollLeft / slides.clientWidth)];
+  const slide = slides.children[slideIndex(slides)];
   if (slide) trackOnce('road-product-view', 'product', slide.id.replace('product-', ''));
+}
+
+// The chevrons of a stop with product slides wave a few times when the stop comes on screen, until
+// the reader has changed slides once. The movement is CSS: see .hint in road-products.css.
+let hinting = true;
+let hintedAt = 0;
+/** @param {Element} slides */
+const slideIndex = slides => Math.round(slides.scrollLeft / slides.clientWidth);
+function hint() {
+  panels.forEach((panel, i) => {
+    const slides = panel.querySelector('.slides');
+    if (!slides) return;
+    slides.classList.toggle('hint', hinting && i === current);
+    if (i === current) hintedAt = slideIndex(slides);
+  });
 }
 
 let current = -1;
@@ -51,6 +66,7 @@ function setCurrent(index) {
     else link.removeAttribute('aria-current');
   });
   if (languageLink) languageLink.hash = index > 0 ? markers[index].id : '';
+  hint();
   // Counted as seen only if the reader stays: stops passed on the way to another are not.
   clearTimeout(viewTimer);
   viewTimer = setTimeout(viewed, 1000);
@@ -153,6 +169,10 @@ document.addEventListener('click', (event) => {
 for (const slides of document.querySelectorAll('.slides')) {
   let last = 0;
   slides.addEventListener('scroll', () => {
+    if (slides.classList.contains('hint') && slideIndex(slides) !== hintedAt) {
+      hinting = false;
+      hint();
+    }
     const position = slides.scrollLeft / slides.clientWidth;
     const from = last;
     const way = Math.sign(position - from);
@@ -161,7 +181,8 @@ for (const slides of document.querySelectorAll('.slides')) {
     const entering = way > 0 ? Math.ceil(position - 0.01) : Math.floor(position + 0.01);
     const arrow = /** @type {HTMLElement | null} */ (slides.children[entering]?.querySelector('.arrow[data-back]'));
     if (!way || !arrow || Math.abs(from - entering) < 0.5) return;
-    arrow.textContent = way > 0 ? '>>>' : '<<<';
+    for (const chevron of arrow.children) chevron.textContent = way > 0 ? '>' : '<';
+    arrow.classList.toggle('back', way < 0);
     arrow.dataset.go = way > 0 ? arrow.dataset.on : arrow.dataset.back;
   }, { passive: true });
   // The product that is on screen once the slides have come to rest counts as seen.
@@ -171,6 +192,20 @@ for (const slides of document.querySelectorAll('.slides')) {
     settle = setTimeout(() => { if (slides.closest('.panel') === panels[current]) viewed(); }, 600);
   }, { passive: true });
 }
+// A link to one product, #product-<id>: the browser does not bring a slide inside a pinned panel
+// on screen by itself, so go to its stop and show the slide.
+/** @param {boolean} toStop */
+function showLinkedProduct(toStop) {
+  const slide = /** @type {HTMLElement | null} */ (document.getElementById(location.hash.slice(1))?.closest('.slide'));
+  const index = panels.indexOf(/** @type {HTMLElement} */ (slide?.closest('.panel')));
+  if (!slide || index < 0) return;
+  if (toStop) markers[index].scrollIntoView({ block: 'start', behavior: 'instant' });
+  slide.parentElement?.scrollTo({ left: slide.offsetLeft, behavior: 'instant' });
+}
+// After a reload or going back, the browser restores the stop the reader was on; leave that alone.
+const visit = /** @type {PerformanceNavigationTiming | undefined} */ (performance.getEntriesByType('navigation')[0]);
+showLinkedProduct(!visit || visit.type === 'navigate');
+addEventListener('hashchange', () => showLinkedProduct(true));
 // The left and right arrow keys do the same while the stop with the slides is on screen.
 addEventListener('keydown', (event) => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
