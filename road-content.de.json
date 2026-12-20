@@ -180,7 +180,7 @@
             "Signal"
           ],
           "adds": "Mobil, offline zuerst",
-          "body": "Eine private Haushaltsübersicht für zwei Erwachsene auf iPhone und Android, gebaut mit **React Native** und **PostgreSQL**. Ein Eintrag sagt, **wer was wann festgehalten hat**, nicht, ob es stimmt. Die App **funktioniert auch offline**.",
+          "body": "Private Haushaltsübersicht für zwei auf iPhone und Android, gebaut mit **React Native** und **PostgreSQL**. Ein Eintrag sagt, **wer was wann festgehalten hat**, nicht, ob es stimmt. **Funktioniert auch offline**.",
           "link": {
             "href": "https://github.com/GerritHoskins/house-signal",
             "text": "HouseSignal auf GitHub ↗"

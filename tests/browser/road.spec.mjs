@@ -260,7 +260,11 @@ for (const [language, path] of pages) {
     for (const viewport of [{ width: 375, height: 812 }, { width: 390, height: 844 }, { width: 412, height: 915 }]) {
       await page.setViewportSize(viewport);
       await page.goto(path);
-      await page.evaluate(() => document.fonts.ready);
+      // Measure with the page's own fonts: ready alone can resolve before they are in use.
+      await page.evaluate(async () => {
+        await Promise.all([...document.fonts].map(font => font.load()));
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
       const tooTall = await page.evaluate(() => [...document.querySelectorAll('.panel .content')]
         .filter(content => content.offsetHeight > innerHeight)
         .map(content => `${content.querySelector('h1, h2').id}: ${content.offsetHeight}px`));
